@@ -12,7 +12,8 @@ corner_r = 9;    // corner radius seen from the front
 edge_r   = 5;    // rounding where the front/back faces meet the sides (the "bevel")
 lid_h    = 14;   // height of the lid, from the top down to the seam line
 
-// Display window (front)
+// Display window (front) - off by default for a clean, solid-white front
+disp_window = false;
 disp_d   = 20;   // window diameter (display is ~17 mm; a bit bigger leaves margin)
 disp_z   = 26;   // height of display centre, measured from the bottom of the case
 
@@ -24,11 +25,11 @@ port_y   = 0;    // offset from centre front-back (+ = toward the back)
 /* ---------- COVER ---------- */
 wall     = 1.6;  // TPU wall thickness
 fit      = 0.15; // clearance per side (0 = tight stretch fit, 0.3 = loose)
-seam_gap = 1.0;  // how far each cover part stops short of the seam
+seam_gap = 0.4;  // how far each cover part stops short of the seam (small = thin seam line)
 hinge_relief = 2.5; // extra drop of base's back wall so the lid can swing open
-thumb_w  = 14;   // finger notch in the base's front edge (0 = none)
+thumb_w  = 0;    // finger notch in the base's front edge (0 = none, clean look)
 thumb_dp = 3;
-lanyard  = true; // loop on the lid's side
+lanyard  = false; // loop on the lid's side
 
 $fn = 64;
 
@@ -73,10 +74,10 @@ module base() {
         // hinge relief on the back wall
         translate([-big/2, 0, seam_z - seam_gap - hinge_relief]) cube(big);
         // display window, chamfered outward
-        translate([0, -case_d/2 - fit - wall - 0.01, disp_z])
+        if (disp_window) translate([0, -case_d/2 - fit - wall - 0.01, disp_z])
             rotate([-90, 0, 0])
                 cylinder(d1 = disp_d + 2*wall, d2 = disp_d, h = wall + 0.02 + fit);
-        translate([0, 0, disp_z]) rotate([90, 0, 0]) cylinder(d = disp_d, h = big);
+        if (disp_window) translate([0, 0, disp_z]) rotate([90, 0, 0]) cylinder(d = disp_d, h = big);
         // charging port slot
         hull() for (sx = [-1, 1])
             translate([sx * (port_w - port_t)/2, port_y, -big/2]) cylinder(d = port_t, h = big/2 + 1);
@@ -115,7 +116,6 @@ if (PART == "base") {
 } else if (PART == "lid") {
     translate([0, 0, case_h + fit + wall]) rotate([180, 0, 0]) lid();  // top down
 } else {
-    color("SteelBlue") base();
-    color("LightBlue") translate([0, 0, 8]) lid();
-    %rbox(case_w, case_d, case_h, corner_r, edge_r);   // ghost of the bare case
+    color("White") base();
+    color("WhiteSmoke") translate([0, 0, 0]) lid();
 }
