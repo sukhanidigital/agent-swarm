@@ -23,7 +23,7 @@ port_t   = 7;    // slot depth (front-back)
 port_y   = 0;    // offset from centre front-back (+ = toward the back)
 
 /* ---------- COVER ---------- */
-wall     = 1.6;  // TPU wall thickness
+wall     = 1.2;  // TPU wall thickness (thinner = slimmer, closer to a stock case)
 fit      = 0.15; // clearance per side (0 = tight stretch fit, 0.3 = loose)
 seam_gap = 0.4;  // how far each cover part stops short of the seam (small = thin seam line)
 hinge_relief = 2.5; // extra drop of base's back wall so the lid can swing open
